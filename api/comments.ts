@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { ObjectId } from "mongodb";
-import client from "./_lib/mongodb";
+import client from "./_lib/mongodb.js";
 
 interface CommentDocument {
 	_id?: ObjectId;
