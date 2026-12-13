@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { ObjectId } from "mongodb";
-import client from "./_lib/mongodb.js";
+import { getMongoClient } from "./_lib/mongodb.js";
 
 interface CommentDocument {
 	_id?: ObjectId;
@@ -10,7 +10,7 @@ interface CommentDocument {
 
 export default async function handler(request: VercelRequest, response: VercelResponse) {
 	try {
-		const database = client.db(process.env.MONGODB_DATABASE || "my_app");
+		const database = getMongoClient().db(process.env.MONGODB_DATABASE || "my_app");
 		const comments = database.collection<CommentDocument>("comments");
 
 		if (request.method === "GET") {
